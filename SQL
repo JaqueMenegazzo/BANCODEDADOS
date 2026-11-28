@@ -1,0 +1,52 @@
+-- create
+CREATE TABLE cliente (
+  id_cliente INTEGER PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  email VARCHAR(50)  
+);
+
+-- insert
+INSERT INTO cliente (id_cliente, name) values (1, 'Jaqueline');
+INSERT INTO cliente (id_cliente, name) values (2, 'Kauan');
+INSERT INTO cliente (id_cliente, name) values (3, 'Luiz');
+INSERT INTO cliente (id_cliente, name) values (4, 'Herick');
+
+
+-- create
+CREATE TABLE pedido (
+  id_pedido INTEGER unique not null,
+  name VARCHAR(50) NOT NULL,
+  data_pedido DATE NOT NULL,
+  id_cliente INTEGER,
+
+  CONSTRAINT PK_PEDIDO
+  PRIMARY KEY(id_pedido),
+  CONSTRAINT FK_PEDIDO
+  FOREIGN KEY (id_cliente)
+  REFERENCES cliente(id_cliente)
+);
+
+-- insert
+INSERT INTO pedido (id_pedido, id_cliente, name, data_pedido) values (1,1, 'pedido1', '2026-11-26');
+INSERT INTO pedido (id_pedido, id_cliente, name, data_pedido) values (2,2, 'pedido2', '2026-11-26');
+INSERT INTO pedido (id_pedido, id_cliente, name, data_pedido) values (3,3, 'pedido3', '2026-11-26');
+INSERT INTO pedido (id_pedido, id_cliente, name, data_pedido) values (4,4, 'pedido4', '2026-11-26');
+
+-- create
+CREATE TABLE item_pedido (
+  id_cliente INTEGER PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  email VARCHAR(50)  
+);
+
+-- insert
+INSERT INTO cliente (id_cliente, name) values (1, 'Jaqueline');
+INSERT INTO cliente (id_cliente, name) values (2, 'Kauan');
+INSERT INTO cliente (id_cliente, name) values (3, 'Luiz');
+INSERT INTO cliente (id_cliente, name) values (4, 'Herick');
+
+SELECT id_cliente, name FROM cliente;
+SELECT * FROM cliente;
+
+SELECT id_pedido, data_pedido, name FROM pedido;
+SELECT * FROM pedido;
